@@ -1,0 +1,19 @@
+name: Hola mundo Java 17 con Docker
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  run-docker:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Bajar código
+        uses: actions/checkout@v4
+
+      - name: Construir imagen
+        run: docker build -t hola-java17 .
+
+      - name: Ejecutar contenedor
+        run: docker run --rm hola-java17
